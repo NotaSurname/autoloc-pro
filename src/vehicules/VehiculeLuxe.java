@@ -4,11 +4,30 @@ public class VehiculeLuxe extends Voiture {
     private boolean chauffeurInclus;
     private String[] options;
 
+    public VehiculeLuxe() {
+        super();
+        this.chauffeurInclus = false;
+        this.options = new String[0];
+        System.out.println("Constructeur par défaut VehiculeLuxe appelé");
+    }
+
     public VehiculeLuxe(String immat, String marque, String modele, double tarif, int places, String carburant, boolean auto, boolean chauffeur, String[] options) {
         super(immat, marque, modele, tarif, places, carburant, auto);
         this.chauffeurInclus = chauffeur;
-        this.options = options;
+        this.options = (options == null) ? new String[0] : options.clone();
         System.out.println("Constructeur VehiculeLuxe appelé");
+    }
+
+    public VehiculeLuxe(VehiculeLuxe v) {
+        super(v);
+        if (v != null) {
+            this.chauffeurInclus = v.chauffeurInclus;
+            this.options = v.options.clone();
+        } else {
+            this.chauffeurInclus = false;
+            this.options = new String[0];
+        }
+        System.out.println("Constructeur de copie VehiculeLuxe appelé");
     }
 
     public boolean getChauffeurInclus() {

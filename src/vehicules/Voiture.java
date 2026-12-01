@@ -33,8 +33,13 @@ public class Voiture extends Vehicule implements Maintenable {
 
     public Voiture(String immat, String marque, String modele, double tarif, int places, String carburant,boolean auto) {
         super(immat, marque, modele, tarif);
-        this.nombrePlaces = places;
-        this.typeCarburant = carburant;
+        if (places <= 0) {
+            System.out.println("ERREUR : Le nombre de places doit être positif, valeur 5 utilisée.");
+            this.nombrePlaces = 5;
+        } else {
+            this.nombrePlaces = places;
+        }
+        this.typeCarburant = texteValide(carburant, "Le type de carburant");
         this.boiteAutomatique = auto;
         System.out.println("Constructeur Voiture appelé");
     }

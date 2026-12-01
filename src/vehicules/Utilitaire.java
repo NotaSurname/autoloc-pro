@@ -7,11 +7,41 @@ public class Utilitaire extends Vehicule implements Maintenable {
     private double capaciteCharge;
     private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
+    public Utilitaire() {
+        super();
+        this.volumeChargement = 0.0;
+        this.capaciteCharge = 0.0;
+        System.out.println("Constructeur par défaut Utilitaire appelé");
+    }
+
     public Utilitaire(String immat, String marque, String modele, double tarif, double volume, double capacite){
         super(immat, marque, modele, tarif);
-        this.volumeChargement = volume;
-        this.capaciteCharge = capacite;
+        if (volume < 0) {
+            System.out.println("ERREUR : Le volume de chargement ne peut pas être négatif, valeur 0.0 utilisée.");
+            this.volumeChargement = 0.0;
+        } else {
+            this.volumeChargement = volume;
+        }
+        if (capacite < 0) {
+            System.out.println("ERREUR : La capacité de charge ne peut pas être négative, valeur 0.0 utilisée.");
+            this.capaciteCharge = 0.0;
+        } else {
+            this.capaciteCharge = capacite;
+        }
         System.out.println("Constructeur Utilitaire appelé");
+    }
+
+    public Utilitaire(Utilitaire u) {
+        super(u);
+        if (u != null) {
+            this.volumeChargement = u.volumeChargement;
+            this.capaciteCharge = u.capaciteCharge;
+            this.kmProchainEntretien = u.kmProchainEntretien;
+        } else {
+            this.volumeChargement = 0.0;
+            this.capaciteCharge = 0.0;
+        }
+        System.out.println("Constructeur de copie Utilitaire appelé");
     }
 
     public double getVolumeChargement() {
