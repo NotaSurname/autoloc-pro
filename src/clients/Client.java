@@ -20,11 +20,16 @@ public class Client {
     }
 
     public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance) {
-        this.nom = nom;
-        this.prenom = prenom;
-        this.numeroPermis = numeroPermis;
-        this.telephone = telephone;
-        this.anneeNaissance = anneeNaissance;
+        this.nom = texteValide(nom, "Le nom");
+        this.prenom = texteValide(prenom, "Le prénom");
+        this.numeroPermis = texteValide(numeroPermis, "Le numéro de permis");
+        this.telephone = texteValide(telephone, "Le téléphone");
+        if (anneeNaissance < 0) {
+            System.out.println("ERREUR : L'année de naissance ne peut pas être négative, valeur 2000 utilisée.");
+            this.anneeNaissance = 2000;
+        } else {
+            this.anneeNaissance = anneeNaissance;
+        }
         System.out.println("Constructeur d'initialisation appelé");
         compteurClients++;
     }
@@ -46,6 +51,14 @@ public class Client {
         }
         System.out.println("Constructeur de copie appelé");
         compteurClients++;
+    }
+
+    private static String texteValide(String valeur, String champ) {
+        if (valeur == null || valeur.trim().isEmpty()) {
+            System.out.println("ERREUR : " + champ + " ne peut pas être vide, valeur \"N/A\" utilisée.");
+            return "N/A";
+        }
+        return valeur;
     }
 
     public String getNom() {

@@ -30,14 +30,27 @@ public abstract class Vehicule implements Assurable, Reservable {
     }
 
     public Vehicule(String immatriculation, String marque, String modele, double tarifJournalier) {
-        this.immatriculation = immatriculation;
-        this.marque = marque;
-        this.modele = modele;
-        this.tarifJournalier = tarifJournalier;
+        this.immatriculation = texteValide(immatriculation, "L'immatriculation");
+        this.marque = texteValide(marque, "La marque");
+        this.modele = texteValide(modele, "Le modèle");
+        if (tarifJournalier < 0) {
+            System.out.println("ERREUR : Le tarif journalier ne peut pas être négatif, valeur 0.0 utilisée.");
+            this.tarifJournalier = 0.0;
+        } else {
+            this.tarifJournalier = tarifJournalier;
+        }
         this.kilometrage = 0;
         this.etat = EtatVehicule.DISPONIBLE;
         System.out.println("Constructeur d'initialisation appelé");
         compteurVehicules++;
+    }
+
+    protected static String texteValide(String valeur, String champ) {
+        if (valeur == null || valeur.trim().isEmpty()) {
+            System.out.println("ERREUR : " + champ + " ne peut pas être vide, valeur \"N/A\" utilisée.");
+            return "N/A";
+        }
+        return valeur;
     }
 
     protected Vehicule(Vehicule c) {
